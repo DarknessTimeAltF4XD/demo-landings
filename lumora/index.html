@@ -3,9 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lumora — Independent Design & Engineering Studio</title>
-  <meta name="description" content="Lumora is an independent studio crafting brands, products, and the systems that connect them — bold ideas, shipped with quiet precision." />
+  <title>Lumora — Concept Design & Engineering Studio (Portfolio Demo)</title>
+  <meta name="description" content="Lumora is a concept design and engineering studio site — an interactive portfolio piece exploring motion, layout systems, and brand storytelling. Not a real agency." />
   <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://darknesstimealtf4xd.github.io/demo-landings/lumora/" />
+
+  <meta property="og:title" content="Lumora — Concept Design & Engineering Studio" />
+  <meta property="og:description" content="An interactive portfolio concept exploring motion, layout systems, and brand storytelling." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://darknesstimealtf4xd.github.io/demo-landings/lumora/" />
+  <meta property="og:image" content="https://darknesstimealtf4xd.github.io/demo-landings/lumora/assets/hero/after.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lumora — Concept Design & Engineering Studio" />
+  <meta name="twitter:description" content="An interactive portfolio concept exploring motion, layout systems, and brand storytelling." />
+  <meta name="twitter:image" content="https://darknesstimealtf4xd.github.io/demo-landings/lumora/assets/hero/after.jpg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -33,12 +47,12 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { font-size: 16px; -webkit-font-smoothing: antialiased; }
-    body { background: #ffffff; color: #111111; font-family: 'Onest', sans-serif; overflow-x: hidden; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; overflow-x: hidden; width: 100%; }
+    body { background: #ffffff; color: #111111; font-family: 'Onest', sans-serif; overflow-x: hidden; max-width: 100vw; word-wrap: break-word; overflow-wrap: break-word; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
     ul { list-style: none; }
-    img { display: block; }
+    img { display: block; max-width: 100%; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     :focus-visible { outline: 2px solid #b15f2c; outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) {
@@ -49,6 +63,8 @@
     @media (max-width: 1440px) { html { font-size: 1.111111vw; } }
     @media (max-width: 1024px) { html { font-size: 1.5625vw; } }
     @media (max-width: 640px) { html { font-size: 4.444444vw; } }
+    @media (max-width: 400px) { html { font-size: 4.8vw; } }
+    @media (max-width: 340px) { html { font-size: 5vw; } }
 
     .shell { max-width: 88rem; margin-inline: auto; }
 
@@ -134,7 +150,6 @@
       opacity: .8;
     }
     .can-hover .primary-nav button:hover { transform: translateY(-2px); opacity: 1; }
-    .nav-caret { font-size: .75rem; opacity: .6; }
 
     .header-right { display: flex; align-items: center; gap: .75rem; }
     .clock-chip {
@@ -251,7 +266,7 @@
     .liquid-reveal__canvas {
       position: absolute; inset: 0; width: 100%; height: 100%;
     }
-    .liquid-reveal__img { object-fit: cover; }
+    .liquid-reveal__img { object-fit: cover; background: #c9c9c9; }
     .liquid-reveal__canvas { pointer-events: none; }
     .hero__vignette {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -265,6 +280,12 @@
       transition: opacity 0.9s cubic-bezier(.16,1,.3,1) 0.3s, transform 0.9s cubic-bezier(.16,1,.3,1) 0.3s;
     }
     .hero__watermark.is-ready { opacity: 0.4; transform: translateY(0); }
+    @media (max-width: 768px) {
+      .hero__watermark { font-size: 6rem; bottom: 5rem; }
+    }
+    @media (max-width: 480px) {
+      .hero__watermark { font-size: 4rem; bottom: 4rem; }
+    }
     .hero__grid {
       position: relative; z-index: 20;
       display: flex; flex-direction: column; gap: 2rem;
@@ -282,6 +303,7 @@
     }
     .hero__left {
       display: flex; flex-direction: column; gap: 1.75rem;
+      min-width: 0;
     }
     @media (min-width: 1024px) { .hero__left { grid-column: span 7; } }
     .hero__h1 {
@@ -293,11 +315,11 @@
     .hero__rating {
       display: flex; align-items: center; gap: .75rem;
     }
-    .hero__stars { display: inline-flex; gap: .125rem; color: #b15f2c; font-size: 1rem; }
     .hero__rating-text { font-size: .875rem; font-weight: 500; color: rgba(17,17,17,.7); }
     .hero__ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
     .hero__right {
       display: flex; flex-direction: column; align-items: flex-start; gap: 2rem;
+      min-width: 0;
     }
     @media (min-width: 1024px) {
       .hero__right { grid-column: span 5; align-items: flex-end; }
@@ -321,6 +343,7 @@
     .hero-card__panel {
       flex: 1; border-radius: .875rem; background: rgba(241,240,238,.7);
       padding: .75rem; display: flex; flex-direction: column; justify-content: space-between;
+      min-width: 0;
     }
     .hero-card__slot { position: relative; min-height: 3.25rem; overflow: hidden; }
     .hero-card__item {
@@ -358,30 +381,31 @@
     .can-hover .hero-card__nav-btn:hover { color: #111; }
     .hero-card__nav-btn--prev { transform: rotate(180deg); }
 
-    .partners { width: 100%; max-width: 24rem; }
-    @media (min-width: 1024px) { .partners { max-width: 19rem; } }
-    .partners__label {
+    .capabilities { width: 100%; max-width: 24rem; }
+    @media (min-width: 1024px) { .capabilities { max-width: 19rem; } }
+    .capabilities__label {
       margin-bottom: .75rem; font-size: .75rem; font-weight: 500;
       color: rgba(17,17,17,.45); text-align: left;
     }
-    @media (min-width: 1024px) { .partners__label { text-align: right; } }
-    .partners__grid {
-      display: grid; grid-template-columns: repeat(4, 1fr);
+    @media (min-width: 1024px) { .capabilities__label { text-align: right; } }
+    .capabilities__grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
       column-gap: 1rem; row-gap: .75rem;
     }
-    .partners__item {
+    .capabilities__item {
       display: flex; align-items: center; gap: .375rem;
-      font-size: .75rem; color: rgba(17,17,17,.7); opacity: .7;
+      font-size: .75rem; color: rgba(17,17,17,.7); opacity: .8;
       transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s cubic-bezier(.2,.8,.2,1);
     }
-    .can-hover .partners__item:hover { transform: translateY(-2px); opacity: 1; }
-    .partners__item .icon { font-size: .875rem; color: rgba(17,17,17,.4); }
+    .can-hover .capabilities__item:hover { transform: translateY(-2px); opacity: 1; }
+    .capabilities__item .icon { font-size: .875rem; color: #b15f2c; }
 
     .hero__status {
       display: flex; align-items: center; justify-content: space-between; gap: .75rem;
       border-top: 1px solid rgba(17,17,17,.1); padding: 1.25rem;
       font-size: .75rem; font-weight: 500; text-transform: uppercase;
       letter-spacing: .025em; color: rgba(17,17,17,.6);
+      flex-wrap: wrap;
     }
     @media (min-width: 640px) { .hero__status { padding-left: 2rem; padding-right: 2rem; } }
     .hero__status-center { display: none; }
@@ -407,6 +431,9 @@
     @media (min-width: 640px) { .about__globe-bg { font-size: 16rem; } }
     @media (min-width: 1024px) {
       .about__globe-bg { left: -1.5rem; font-size: 20rem; }
+    }
+    @media (max-width: 480px) {
+      .about__globe-bg { font-size: 8rem; }
     }
     .about__globe-copy {
       position: absolute; left: 0; bottom: 0;
@@ -485,6 +512,7 @@
       border-radius: 2rem; background: #0a0a0a; padding: 1.5rem; color: #fff;
       box-shadow: 0 0 0 1px rgba(255,255,255,.05);
       transition: transform .45s cubic-bezier(.2,.8,.2,1);
+      display: block;
     }
     @media (min-width: 640px) {
       .work-card { min-height: 26rem; padding: 2rem; }
@@ -525,6 +553,10 @@
       display: inline-flex; border: 1px solid rgba(255,255,255,.25); color: #fff;
       border-radius: 9999px; padding: .5rem 1rem; font-size: .875rem;
     }
+    .tag-chip--concept {
+      background: rgba(207,128,71,.18); border-color: rgba(207,128,71,.55);
+      color: #f0b283; font-weight: 600;
+    }
 
     /* Services */
     .services { background: #fff; }
@@ -543,7 +575,7 @@
     }
     .service-row:first-child { border-top: none; }
     .service-row__link {
-      display: flex; align-items: center; gap: 1rem;
+      display: flex; align-items: center; gap: 1rem; width: 100%; text-align: left;
       border-radius: 1.25rem; padding-block: 1.5rem;
       padding-left: 1.5rem; padding-right: 1.5rem;
       background: rgba(241,240,238,0);
@@ -579,7 +611,7 @@
     }
     .can-hover .service-row__link:hover .service-row__badge { transform: translateX(5px); }
 
-    /* Stats */
+    /* Highlights (formerly Stats) */
     .stats { background: #fff; }
     .stats__shell { padding: 0 1.25rem 5rem; }
     @media (min-width: 640px) { .stats__shell { padding-left: 2rem; padding-right: 2rem; } }
@@ -599,13 +631,13 @@
       column-gap: 2rem; row-gap: 3rem;
     }
     @media (min-width: 1024px) { .stats__grid { grid-template-columns: repeat(4, 1fr); } }
-    .stat__num {
-      font-size: 3rem; font-weight: 600; letter-spacing: -.02em;
-      font-variant-numeric: tabular-nums;
+    .stat__icon {
+      width: 3rem; height: 3rem; display: grid; place-items: center;
+      border-radius: 9999px; background: rgba(255,255,255,.08); color: #cf8047;
+      font-size: 1.375rem; margin-bottom: 1rem;
     }
-    @media (min-width: 640px) { .stat__num { font-size: 3.75rem; } }
-    @media (min-width: 768px) { .stat__num { font-size: 4.5rem; } }
-    .stat__label { margin-top: .75rem; font-size: .875rem; color: rgba(255,255,255,.55); }
+    .stat__label { font-size: 1.125rem; font-weight: 500; letter-spacing: -.01em; color: #fff; }
+    @media (min-width: 768px) { .stat__label { font-size: 1.25rem; } }
 
     /* Footer */
     .site-footer {
@@ -645,26 +677,30 @@
     }
     .footer__links { display: flex; flex-direction: column; gap: .625rem; }
     .anim-link {
-      display: inline-flex; font-size: .875rem;
+      display: inline-flex; font-size: .875rem; width: 100%; text-align: left;
     }
     .anim-link span {
       display: inline-block; opacity: .65;
       transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s cubic-bezier(.2,.8,.2,1);
     }
     .can-hover .anim-link:hover span { transform: translateX(4px); opacity: 1; }
-    .anim-link--legal span { opacity: .7; }
-    .can-hover .anim-link--legal:hover span { transform: translateX(3px); opacity: 1; }
     .footer__legal {
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      gap: 1rem; border-top: 1px solid rgba(255,255,255,.1); padding-top: 2rem;
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+      gap: .75rem; border-top: 1px solid rgba(255,255,255,.1); padding-top: 2rem;
       font-size: .75rem; color: rgba(255,255,255,.45);
     }
-    @media (min-width: 640px) { .footer__legal { flex-direction: row; } }
-    .footer__legal-links { display: flex; gap: 1.5rem; }
+    @media (min-width: 640px) { .footer__legal { flex-direction: row; align-items: center; } }
+    .footer__disclaimer { color: rgba(255,255,255,.45); }
     .footer__watermark {
       position: absolute; inset-inline: 0; bottom: -1.5rem; z-index: 0;
       text-align: center; pointer-events: none; user-select: none;
       font-weight: 700; line-height: 1; font-size: 13rem; color: rgba(255,255,255,.05);
+    }
+    @media (max-width: 768px) {
+      .footer__watermark { font-size: 6rem; }
+    }
+    @media (max-width: 480px) {
+      .footer__watermark { font-size: 4rem; }
     }
 
     /* NavMenu */
@@ -731,7 +767,7 @@
     }
     .can-hover .nav-menu__cta:hover { color: #fff; text-decoration: underline; }
 
-    /* RequestModal */
+    /* Contact modal */
     .request-modal {
       position: fixed; inset: 0; z-index: 110;
       display: flex; align-items: flex-end; justify-content: center;
@@ -742,7 +778,7 @@
     @media (min-width: 640px) { .request-modal { align-items: center; } }
     .request-modal.is-open { opacity: 1; pointer-events: auto; }
     .request-modal__panel {
-      position: relative; width: 100%; max-width: 32rem; overflow: hidden;
+      position: relative; width: 100%; max-width: 30rem; overflow: hidden;
       border-radius: 2rem; background: #fff; padding: 1.5rem;
       box-shadow: 0 25px 50px -12px rgba(0,0,0,.25), 0 0 0 1px #e6e5e2;
       transform: translateY(28px); opacity: 0;
@@ -770,43 +806,21 @@
       font-size: 1.5rem; font-weight: 600; letter-spacing: -.01em;
     }
     @media (min-width: 640px) { .request-modal__title { font-size: 1.875rem; } }
-    .request-form { display: flex; flex-direction: column; gap: 1rem; }
-    .field label {
-      display: block; font-size: .75rem; font-weight: 500; text-transform: uppercase;
-      letter-spacing: .025em; color: rgba(17,17,17,.5); margin-bottom: .375rem;
-    }
-    .field input, .field textarea {
-      width: 100%; border: 1px solid #e6e5e2; background: rgba(241,240,238,.5);
-      border-radius: .875rem; padding: .75rem 1rem; font-size: .875rem;
-      font-family: inherit; color: #111; outline: none;
-      transition: border-color .2s, background .2s;
-    }
-    .field textarea { resize: none; }
-    .field input:focus, .field textarea:focus {
-      border-color: rgba(17,17,17,.3); background: #fff;
-    }
-    .request-form__footer {
-      margin-top: .5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    }
-    .request-form__note { font-size: .75rem; color: rgba(17,17,17,.45); }
-    .request-success {
-      display: none; flex-direction: column; align-items: center; text-align: center;
-      padding-block: 2rem; gap: 1rem;
-    }
-    .request-success.is-shown { display: flex; }
-    .request-form.is-hidden { display: none; }
-    .request-success__badge {
-      width: 3.5rem; height: 3.5rem; display: grid; place-items: center;
-      border-radius: 9999px; background: #0a0a0a; color: #cf8047; font-size: 1.5rem;
-    }
-    .request-success__title { font-size: 1.5rem; font-weight: 600; }
-    .request-success__copy {
-      max-width: 32ch; font-size: .875rem; color: rgba(17,17,17,.6);
-    }
 
-    #careers, #partners, #contact, #development, #design, #qa, #consulting, #privacy, #terms {
-      scroll-margin-top: 2rem;
+    .contact-panel { display: flex; flex-direction: column; gap: 1.25rem; }
+    .contact-panel__email {
+      display: inline-block; width: fit-content; max-width: 100%;
+      border-radius: .875rem; background: rgba(241,240,238,.7);
+      padding: .75rem 1rem; font-size: 1rem; font-weight: 500; color: #111;
+      word-break: break-all;
     }
+    .contact-panel__actions { display: flex; flex-direction: column; gap: .75rem; }
+    .contact-panel__actions .pill { width: 100%; }
+    .contact-panel__actions .pill__scale { display: block; }
+    .contact-panel__actions .pill__inner { width: 100%; justify-content: space-between; }
+    .contact-panel__note { font-size: .75rem; color: rgba(17,17,17,.45); }
+
+    #about, #works, #services { scroll-margin-top: 2rem; }
   </style>
 </head>
 <body>
@@ -846,9 +860,8 @@
         <ul>
           <li><button type="button" data-scroll="home" aria-current="page">Home</button></li>
           <li><button type="button" data-scroll="works">Work</button></li>
-          <li><button type="button" data-scroll="services">Services <span class="nav-caret" aria-hidden="true">▾</span></button></li>
+          <li><button type="button" data-scroll="services">Services</button></li>
           <li><button type="button" data-scroll="about">Studio</button></li>
-          <li><button type="button" data-scroll="careers">Careers</button></li>
           <li><button type="button" data-open-request>Contact</button></li>
         </ul>
       </nav>
@@ -860,7 +873,7 @@
           <span class="clock-chip__sep" aria-hidden="true">•</span>
           <span class="clock-chip__date" id="clock-date">12 March, 2025</span>
         </div>
-        <button type="button" class="menu-btn" id="menu-open" aria-label="Open menu">
+        <button type="button" class="menu-btn" id="menu-open" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">
           <span class="menu-btn__inner">
             <span class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -878,7 +891,7 @@
         <img
           class="liquid-reveal__img"
           id="liquid-before"
-          src="https://api.getlayers.ai/storage/v1/object/public/public/assets/lumora-e8b711fc68/hero/after.jpg"
+          src="assets/hero/after.jpg"
           alt=""
           fetchpriority="high"
         />
@@ -903,14 +916,7 @@
           </h1>
 
           <div class="hero__rating reveal" data-reveal="hero" style="--reveal-y:10px; --reveal-delay:650ms">
-            <span class="hero__stars" aria-hidden="true">
-              <span class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></svg></span>
-              <span class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></svg></span>
-              <span class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></svg></span>
-              <span class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></svg></span>
-              <span class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></svg></span>
-            </span>
-            <span class="hero__rating-text">200+ brands shipped</span>
+            <span class="hero__rating-text">Interactive concept · Built for portfolio</span>
           </div>
 
           <div class="hero__ctas reveal" data-reveal="hero" style="--reveal-y:10px; --reveal-delay:750ms">
@@ -958,24 +964,21 @@
             </div>
           </div>
 
-          <div class="partners reveal" data-reveal="hero" style="--reveal-y:14px; --reveal-delay:550ms">
-            <p class="partners__label">Trusted by</p>
-            <ul class="partners__grid">
-              <li><span class="partners__item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg></span> Kaido</span></li>
-              <li><span class="partners__item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg></span> Northpeak</span></li>
-              <li><span class="partners__item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg></span> Vellum</span></li>
-              <li><span class="partners__item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg></span> Orbit</span></li>
-              <li><span class="partners__item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg></span> Brightline</span></li>
-              <li><span class="partners__item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg></span> Cobalt</span></li>
-              <li><span class="partners__item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg></span> Mesa</span></li>
+          <div class="capabilities reveal" data-reveal="hero" style="--reveal-y:14px; --reveal-delay:550ms">
+            <p class="capabilities__label">Built with</p>
+            <ul class="capabilities__grid">
+              <li><span class="capabilities__item"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Responsive Design</span></li>
+              <li><span class="capabilities__item"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Interactive UI</span></li>
+              <li><span class="capabilities__item"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Multilingual Ready</span></li>
+              <li><span class="capabilities__item"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Performance Focused</span></li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="shell hero__status reveal" data-reveal="hero" style="--reveal-y:0px; --reveal-delay:900ms">
-        <span>Working since 2014</span>
-        <span class="hero__status-center">Remote-first, worldwide</span>
+        <span>Portfolio demonstration</span>
+        <span class="hero__status-center">Concept project, not a real studio</span>
         <span class="hero__status-right">Scroll to explore <span aria-hidden="true">↓</span></span>
       </div>
     </section>
@@ -1000,7 +1003,7 @@
                 <path d="M12 2.75c2.6 2.3 4 5.8 4 9.25s-1.4 6.95-4 9.25c-2.6-2.3-4-5.8-4-9.25s1.4-6.95 4-9.25zM2.75 12h18.5"/>
               </svg>
             </span>
-            <span>A distributed team building across every time zone.</span>
+            <span>A concept for a distributed team building across every time zone.</span>
           </div>
         </div>
 
@@ -1012,25 +1015,19 @@
             <div>
               <p class="about__social-label">Find us online</p>
               <div class="about__socials">
-                <a href="#" class="social-chip social-chip--accent" aria-label="X / Twitter">
-                  <span class="social-chip__icon icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l16 16M20 4 4 20"/></svg></span>
-                </a>
-                <a href="#" class="social-chip social-chip--muted" aria-label="Behance">
-                  <span class="social-chip__icon icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg></span>
-                </a>
-                <a href="#" class="social-chip social-chip--muted" aria-label="Dribbble">
-                  <span class="social-chip__icon icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg></span>
+                <a href="https://t.me/Darknessni" target="_blank" rel="noopener" class="social-chip social-chip--accent" aria-label="Telegram">
+                  <span class="social-chip__icon icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg></span>
                 </a>
               </div>
             </div>
-            <a href="#about" class="pill pill--outline pill--with-arrow">
+            <button type="button" class="pill pill--outline pill--with-arrow" data-scroll="about">
               <span class="pill__scale"><span class="pill__inner">
                 About Us
                 <span class="pill__badge pill__badge--right" aria-hidden="true">
                   <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
                 </span>
               </span></span>
-            </a>
+            </button>
           </div>
         </div>
       </div>
@@ -1071,91 +1068,87 @@
 
         <ul class="portfolio__grid">
           <li class="reveal" data-reveal style="--reveal-y:48px; --reveal-delay:0ms">
-            <a href="#">
-              <article class="work-card">
-                <div class="work-card__meta">
-                  <span>Branding — 2025</span>
-                  <span class="work-card__badge" aria-hidden="true"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
+            <article class="work-card">
+              <div class="work-card__meta">
+                <span>Branding — 2025</span>
+                <span class="work-card__badge" aria-hidden="true"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
+              </div>
+              <div class="work-card__mark" aria-hidden="true">
+                <span><span class="icon"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg></span><sup class="work-card__reg">®</sup></span>
+              </div>
+              <div class="work-card__bottom">
+                <h3 class="work-card__title">Aster Labs</h3>
+                <p class="work-card__desc">A complete identity and go-to-market system concept for a fast-moving research startup.</p>
+                <div class="work-card__tags">
+                  <span class="tag-chip tag-chip--concept">Concept Project</span>
+                  <span class="tag-chip">Branding</span>
+                  <span class="tag-chip">Strategy</span>
+                  <span class="tag-chip">Design</span>
                 </div>
-                <div class="work-card__mark">
-                  <span><span class="icon"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg></span><sup class="work-card__reg">®</sup></span>
-                </div>
-                <div class="work-card__bottom">
-                  <h3 class="work-card__title">Aster Labs</h3>
-                  <p class="work-card__desc">A complete identity and go-to-market system for a fast-moving research startup.</p>
-                  <div class="work-card__tags">
-                    <span class="tag-chip">Branding</span>
-                    <span class="tag-chip">Strategy</span>
-                    <span class="tag-chip">Design</span>
-                  </div>
-                </div>
-              </article>
-            </a>
+              </div>
+            </article>
           </li>
           <li class="reveal" data-reveal style="--reveal-y:48px; --reveal-delay:90ms">
-            <a href="#">
-              <article class="work-card">
-                <div class="work-card__meta">
-                  <span>Product — 2024</span>
-                  <span class="work-card__badge" aria-hidden="true"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
+            <article class="work-card">
+              <div class="work-card__meta">
+                <span>Product — 2024</span>
+                <span class="work-card__badge" aria-hidden="true"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
+              </div>
+              <div class="work-card__mark" aria-hidden="true">
+                <span><span class="icon"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg></span><sup class="work-card__reg">®</sup></span>
+              </div>
+              <div class="work-card__bottom">
+                <h3 class="work-card__title">Nova Finance</h3>
+                <p class="work-card__desc">A finance platform concept reimagined — clear data, calm interfaces, and effortless flows.</p>
+                <div class="work-card__tags">
+                  <span class="tag-chip tag-chip--concept">Concept Project</span>
+                  <span class="tag-chip">Product Design</span>
+                  <span class="tag-chip">Web App</span>
+                  <span class="tag-chip">QA</span>
                 </div>
-                <div class="work-card__mark">
-                  <span><span class="icon"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg></span><sup class="work-card__reg">®</sup></span>
-                </div>
-                <div class="work-card__bottom">
-                  <h3 class="work-card__title">Nova Finance</h3>
-                  <p class="work-card__desc">A finance platform reimagined — clear data, calm interfaces, and effortless flows.</p>
-                  <div class="work-card__tags">
-                    <span class="tag-chip">Product Design</span>
-                    <span class="tag-chip">Web App</span>
-                    <span class="tag-chip">QA</span>
-                  </div>
-                </div>
-              </article>
-            </a>
+              </div>
+            </article>
           </li>
           <li class="reveal" data-reveal style="--reveal-y:48px; --reveal-delay:180ms">
-            <a href="#">
-              <article class="work-card">
-                <div class="work-card__meta">
-                  <span>Identity — 2023</span>
-                  <span class="work-card__badge" aria-hidden="true"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
+            <article class="work-card">
+              <div class="work-card__meta">
+                <span>Identity — 2023</span>
+                <span class="work-card__badge" aria-hidden="true"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
+              </div>
+              <div class="work-card__mark" aria-hidden="true">
+                <span><span class="icon"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg></span><sup class="work-card__reg">®</sup></span>
+              </div>
+              <div class="work-card__bottom">
+                <h3 class="work-card__title">Helio Studio</h3>
+                <p class="work-card__desc">A bold visual identity and art direction system concept, built to scale across every surface.</p>
+                <div class="work-card__tags">
+                  <span class="tag-chip tag-chip--concept">Concept Project</span>
+                  <span class="tag-chip">Brand Identity</span>
+                  <span class="tag-chip">Art Direction</span>
                 </div>
-                <div class="work-card__mark">
-                  <span><span class="icon"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg></span><sup class="work-card__reg">®</sup></span>
-                </div>
-                <div class="work-card__bottom">
-                  <h3 class="work-card__title">Helio Studio</h3>
-                  <p class="work-card__desc">A bold visual identity and art direction system built to scale across every surface.</p>
-                  <div class="work-card__tags">
-                    <span class="tag-chip">Brand Identity</span>
-                    <span class="tag-chip">Art Direction</span>
-                  </div>
-                </div>
-              </article>
-            </a>
+              </div>
+            </article>
           </li>
           <li class="reveal" data-reveal style="--reveal-y:48px; --reveal-delay:270ms">
-            <a href="#">
-              <article class="work-card">
-                <div class="work-card__meta">
-                  <span>Mobile — 2023</span>
-                  <span class="work-card__badge" aria-hidden="true"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
+            <article class="work-card">
+              <div class="work-card__meta">
+                <span>Mobile — 2023</span>
+                <span class="work-card__badge" aria-hidden="true"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
+              </div>
+              <div class="work-card__mark" aria-hidden="true">
+                <span><span class="icon"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg></span><sup class="work-card__reg">®</sup></span>
+              </div>
+              <div class="work-card__bottom">
+                <h3 class="work-card__title">Pulse Health</h3>
+                <p class="work-card__desc">A wellness app concept grounded in research, envisioned end to end from idea to release.</p>
+                <div class="work-card__tags">
+                  <span class="tag-chip tag-chip--concept">Concept Project</span>
+                  <span class="tag-chip">Mobile App</span>
+                  <span class="tag-chip">UX Research</span>
+                  <span class="tag-chip">Development</span>
                 </div>
-                <div class="work-card__mark">
-                  <span><span class="icon"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg></span><sup class="work-card__reg">®</sup></span>
-                </div>
-                <div class="work-card__bottom">
-                  <h3 class="work-card__title">Pulse Health</h3>
-                  <p class="work-card__desc">A wellness app grounded in research, shipped end to end from concept to release.</p>
-                  <div class="work-card__tags">
-                    <span class="tag-chip">Mobile App</span>
-                    <span class="tag-chip">UX Research</span>
-                    <span class="tag-chip">Development</span>
-                  </div>
-                </div>
-              </article>
-            </a>
+              </div>
+            </article>
           </li>
         </ul>
       </div>
@@ -1174,67 +1167,67 @@
         </h2>
         <ul>
           <li class="service-row reveal" data-reveal style="--reveal-y:24px; --reveal-delay:0ms">
-            <a href="#development" class="service-row__link">
+            <button type="button" class="service-row__link" data-open-request>
               <span class="service-row__idx">01</span>
               <h3 class="service-row__title">Software Development</h3>
-              <p class="service-row__desc">Scalable web &amp; mobile products built to last.</p>
+              <span class="service-row__desc">Scalable web &amp; mobile products built to last.</span>
               <span class="service-row__badge" aria-hidden="true"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
-            </a>
+            </button>
           </li>
           <li class="service-row reveal" data-reveal style="--reveal-y:24px; --reveal-delay:80ms">
-            <a href="#design" class="service-row__link">
+            <button type="button" class="service-row__link" data-open-request>
               <span class="service-row__idx">02</span>
               <h3 class="service-row__title">Product Design</h3>
-              <p class="service-row__desc">Interfaces that feel effortless and look sharp.</p>
+              <span class="service-row__desc">Interfaces that feel effortless and look sharp.</span>
               <span class="service-row__badge" aria-hidden="true"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
-            </a>
+            </button>
           </li>
           <li class="service-row reveal" data-reveal style="--reveal-y:24px; --reveal-delay:160ms">
-            <a href="#qa" class="service-row__link">
+            <button type="button" class="service-row__link" data-open-request>
               <span class="service-row__idx">03</span>
               <h3 class="service-row__title">Quality Assurance</h3>
-              <p class="service-row__desc">Rigorous testing for flawless, confident releases.</p>
+              <span class="service-row__desc">Rigorous testing for flawless, confident releases.</span>
               <span class="service-row__badge" aria-hidden="true"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
-            </a>
+            </button>
           </li>
           <li class="service-row reveal" data-reveal style="--reveal-y:24px; --reveal-delay:240ms">
-            <a href="#consulting" class="service-row__link">
+            <button type="button" class="service-row__link" data-open-request>
               <span class="service-row__idx">04</span>
               <h3 class="service-row__title">Consulting</h3>
-              <p class="service-row__desc">Strategy and direction for ambitious teams.</p>
+              <span class="service-row__desc">Strategy and direction for ambitious teams.</span>
               <span class="service-row__badge" aria-hidden="true"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
-            </a>
+            </button>
           </li>
         </ul>
       </div>
     </section>
 
-    <section class="stats" aria-label="Stats">
+    <section class="stats" aria-label="Highlights">
       <div class="shell stats__shell">
         <div class="stats__panel reveal reveal--stats-panel" data-reveal style="--reveal-y:40px">
           <span class="eyebrow eyebrow--light">
             <span class="eyebrow__dot" aria-hidden="true"></span>
-            By the numbers
+            Focus areas
           </span>
           <h2 class="stats__h2" data-line-reveal data-line-delay="120">
-            <span class="line-reveal"><span class="line-reveal__inner">Proof in the work, not the words.</span></span>
+            <span class="line-reveal"><span class="line-reveal__inner">Designed around a few core ideas.</span></span>
           </h2>
           <ul class="stats__grid">
             <li class="reveal" data-reveal style="--reveal-y:20px; --reveal-delay:0ms">
-              <div class="stat__num"><span data-count="150" data-suffix="+">0</span><span>+</span></div>
-              <p class="stat__label">Projects delivered</p>
+              <div class="stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8"/></svg></div>
+              <p class="stat__label">Responsive Design</p>
             </li>
             <li class="reveal" data-reveal style="--reveal-y:20px; --reveal-delay:90ms">
-              <div class="stat__num"><span data-count="98" data-suffix="%">0</span><span>%</span></div>
-              <p class="stat__label">Client retention</p>
+              <div class="stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4l7.07 16.97 2.51-7.39 7.39-2.51z"/></svg></div>
+              <p class="stat__label">Interactive UI</p>
             </li>
             <li class="reveal" data-reveal style="--reveal-y:20px; --reveal-delay:180ms">
-              <div class="stat__num"><span data-count="12">0</span></div>
-              <p class="stat__label">Years of craft</p>
+              <div class="stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.25"/><path d="M12 2.75c2.6 2.3 4 5.8 4 9.25s-1.4 6.95-4 9.25c-2.6-2.3-4-5.8-4-9.25s1.4-6.95 4-9.25zM2.75 12h18.5"/></svg></div>
+              <p class="stat__label">Multilingual Ready</p>
             </li>
             <li class="reveal" data-reveal style="--reveal-y:20px; --reveal-delay:270ms">
-              <div class="stat__num"><span data-count="40" data-suffix="+">0</span><span>+</span></div>
-              <p class="stat__label">Team members</p>
+              <div class="stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+              <p class="stat__label">Performance Focused</p>
             </li>
           </ul>
         </div>
@@ -1265,58 +1258,39 @@
             <span class="icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg></span>
             Lumora
           </div>
-          <p class="footer__tagline">An independent studio crafting brands, products, and the systems that connect them.</p>
+          <p class="footer__tagline">A concept studio brand designed for portfolio demonstration — not a real agency.</p>
         </div>
         <div>
           <p class="footer__col-title">Company</p>
           <ul class="footer__links">
-            <li><a class="anim-link" href="#about"><span>About</span></a></li>
-            <li><a class="anim-link" href="#careers"><span>Careers</span></a></li>
-            <li><a class="anim-link" href="#partners"><span>Partners</span></a></li>
+            <li><button type="button" class="anim-link" data-scroll="about"><span>About</span></button></li>
             <li><button type="button" class="anim-link" data-open-request><span>Contact</span></button></li>
           </ul>
         </div>
         <div>
           <p class="footer__col-title">Services</p>
           <ul class="footer__links">
-            <li><a class="anim-link" href="#development"><span>Development</span></a></li>
-            <li><a class="anim-link" href="#design"><span>Design</span></a></li>
-            <li><a class="anim-link" href="#qa"><span>Quality Assurance</span></a></li>
-            <li><a class="anim-link" href="#consulting"><span>Consulting</span></a></li>
+            <li><button type="button" class="anim-link" data-scroll="services"><span>Development</span></button></li>
+            <li><button type="button" class="anim-link" data-scroll="services"><span>Design</span></button></li>
+            <li><button type="button" class="anim-link" data-scroll="services"><span>Quality Assurance</span></button></li>
+            <li><button type="button" class="anim-link" data-scroll="services"><span>Consulting</span></button></li>
           </ul>
         </div>
         <div>
           <p class="footer__col-title">Social</p>
           <ul class="footer__links">
-            <li><a class="anim-link" href="#"><span>X / Twitter</span></a></li>
-            <li><a class="anim-link" href="#"><span>Behance</span></a></li>
-            <li><a class="anim-link" href="#"><span>Dribbble</span></a></li>
-            <li><a class="anim-link" href="#"><span>LinkedIn</span></a></li>
+            <li><a class="anim-link" href="https://t.me/Darknessni" target="_blank" rel="noopener"><span>Telegram</span></a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer__legal">
-        <p>© 2025 Lumora Studio. All rights reserved.</p>
-        <div class="footer__legal-links">
-          <a class="anim-link anim-link--legal" href="#privacy"><span>Privacy</span></a>
-          <a class="anim-link anim-link--legal" href="#terms"><span>Terms</span></a>
-        </div>
+        <p>© 2025 Lumora Studio.</p>
+        <p class="footer__disclaimer">Concept website created for portfolio demonstration.</p>
       </div>
     </div>
     <div class="footer__watermark" aria-hidden="true">LUMORA</div>
   </footer>
-
-  <!-- Anchor stubs for footer links -->
-  <div id="careers" class="sr-only" aria-hidden="true"></div>
-  <div id="partners" class="sr-only" aria-hidden="true"></div>
-  <div id="contact" class="sr-only" aria-hidden="true"></div>
-  <div id="development" class="sr-only" aria-hidden="true"></div>
-  <div id="design" class="sr-only" aria-hidden="true"></div>
-  <div id="qa" class="sr-only" aria-hidden="true"></div>
-  <div id="consulting" class="sr-only" aria-hidden="true"></div>
-  <div id="privacy" class="sr-only" aria-hidden="true"></div>
-  <div id="terms" class="sr-only" aria-hidden="true"></div>
 
   <div class="nav-menu" id="nav-menu" hidden>
     <div class="shell nav-menu__top">
@@ -1335,8 +1309,7 @@
         <li><button type="button" class="nav-menu__item" data-nav-item data-scroll="works" style="transition-delay:125ms"><span class="nav-menu__idx">02</span><span class="nav-menu__label">Work</span></button></li>
         <li><button type="button" class="nav-menu__item" data-nav-item data-scroll="services" style="transition-delay:170ms"><span class="nav-menu__idx">03</span><span class="nav-menu__label">Services</span></button></li>
         <li><button type="button" class="nav-menu__item" data-nav-item data-scroll="about" style="transition-delay:215ms"><span class="nav-menu__idx">04</span><span class="nav-menu__label">Studio</span></button></li>
-        <li><button type="button" class="nav-menu__item" data-nav-item data-scroll="careers" style="transition-delay:260ms"><span class="nav-menu__idx">05</span><span class="nav-menu__label">Careers</span></button></li>
-        <li><button type="button" class="nav-menu__item" data-nav-item data-open-request style="transition-delay:305ms"><span class="nav-menu__idx">06</span><span class="nav-menu__label">Contact</span></button></li>
+        <li><button type="button" class="nav-menu__item" data-nav-item data-open-request style="transition-delay:260ms"><span class="nav-menu__idx">05</span><span class="nav-menu__label">Contact</span></button></li>
       </ul>
     </nav>
     <div class="shell nav-menu__bottom">
@@ -1351,76 +1324,89 @@
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l16 16M20 4 4 20"/></svg></span>
       </button>
 
-      <form class="request-form" id="request-form">
-        <div class="request-modal__head">
-          <span class="request-modal__eyebrow">
-            <span class="request-modal__eyebrow-dot" aria-hidden="true"></span>
-            Start a project
-          </span>
-          <h2 class="request-modal__title" id="request-modal-title">Tell us what you're building.</h2>
-        </div>
-        <div class="field">
-          <label for="req-name">Name</label>
-          <input id="req-name" name="name" type="text" required placeholder="Your name" autocomplete="name" />
-        </div>
-        <div class="field">
-          <label for="req-email">Email</label>
-          <input id="req-email" name="email" type="email" required placeholder="you@company.com" autocomplete="email" />
-        </div>
-        <div class="field">
-          <label for="req-project">Project</label>
-          <textarea id="req-project" name="project" rows="4" required placeholder="A few words about your project, timeline, and budget."></textarea>
-        </div>
-        <div class="request-form__footer">
-          <p class="request-form__note">We reply within one business day.</p>
-          <button type="submit" class="pill pill--dark pill--with-arrow" id="request-submit">
+      <div class="request-modal__head">
+        <span class="request-modal__eyebrow">
+          <span class="request-modal__eyebrow-dot" aria-hidden="true"></span>
+          Get in touch
+        </span>
+        <h2 class="request-modal__title" id="request-modal-title">Let's talk</h2>
+      </div>
+
+      <div class="contact-panel">
+        <p class="contact-panel__email">lazurhorizon@gmail.com</p>
+        <div class="contact-panel__actions">
+          <a class="pill pill--dark pill--with-arrow" href="mailto:lazurhorizon@gmail.com?subject=Project%20inquiry">
             <span class="pill__scale"><span class="pill__inner">
-              <span id="request-submit-label">Send request</span>
-              <span class="pill__badge pill__badge--up-right" aria-hidden="true">
-                <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              Email me
+              <span class="pill__badge pill__badge--right" aria-hidden="true">
+                <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
               </span>
             </span></span>
+          </a>
+          <a class="pill pill--outline pill--with-arrow" href="https://t.me/Darknessni" target="_blank" rel="noopener">
+            <span class="pill__scale"><span class="pill__inner">
+              Message on Telegram
+              <span class="pill__badge pill__badge--right" aria-hidden="true">
+                <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg></span>
+              </span>
+            </span></span>
+          </a>
+          <button type="button" class="pill pill--light pill--no-arrow" id="copy-email-btn" data-email="lazurhorizon@gmail.com">
+            <span class="pill__scale"><span class="pill__inner"><span id="copy-email-label">Copy email</span></span></span>
           </button>
         </div>
-      </form>
-
-      <div class="request-success" id="request-success">
-        <div class="request-success__badge">
-          <span class="icon"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg></span>
-        </div>
-        <h2 class="request-success__title">Request received</h2>
-        <p class="request-success__copy">Thanks for reaching out — we'll get back to you within one business day.</p>
-        <button type="button" class="pill pill--dark pill--no-arrow" id="request-success-close">
-          <span class="pill__scale"><span class="pill__inner">Close</span></span>
-        </button>
+        <p class="contact-panel__note">GitHub Pages demo — messages go directly to email or Telegram.</p>
       </div>
     </div>
   </div>
 
   <script type="importmap">
-  { "imports": { "lenis": "https://unpkg.com/lenis@1.3.23/dist/lenis.mjs" } }
+  { "imports": { "lenis": "./vendor/lenis.mjs" } }
   </script>
+  <!-- CDN fallback (used only if the local vendor module fails to load): https://unpkg.com/lenis@1.3.23/dist/lenis.mjs -->
   <script type="module">
-    import Lenis from 'lenis';
-
-    const ASSET_BASE_URL = 'https://api.getlayers.ai/storage/v1/object/public/public/assets/lumora-e8b711fc68';
-    const FILL_MS = 1300;
     const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
+    /* Capability checks (computed first, everything else depends on these) */
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (canHover) document.documentElement.classList.add('can-hover');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Lenis: local module first, CDN fallback, native scroll if both fail */
+    let Lenis = null;
+    try {
+      const mod = await import('lenis');
+      Lenis = mod && (mod.default || mod.Lenis) || null;
+    } catch (localErr) {
+      try {
+        const mod = await import('https://unpkg.com/lenis@1.3.23/dist/lenis.mjs');
+        Lenis = mod && (mod.default || mod.Lenis) || null;
+      } catch (cdnErr) {
+        Lenis = null;
+      }
+    }
+
+    let lenis = null;
     let ready = false;
     let scrollEnabled = true;
     let scrollLocks = 0;
 
     window.scrollTo(0, 0);
 
-    const lenis = new Lenis({ smoothWheel: true });
-    function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
-    requestAnimationFrame(raf);
+    if (Lenis) {
+      try {
+        lenis = new Lenis({ smoothWheel: !reduceMotion, syncTouch: !reduceMotion });
+        const raf = (t) => { try { lenis.raf(t); } catch (e) {} requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
+      } catch (err) {
+        lenis = null;
+      }
+    }
 
     function stopScroll() {
       scrollLocks += 1;
       scrollEnabled = false;
-      lenis.stop();
+      if (lenis) { try { lenis.stop(); } catch (e) {} }
       const html = document.documentElement;
       html.style.position = 'relative';
       html.style.overflow = 'hidden';
@@ -1431,7 +1417,7 @@
       scrollLocks = Math.max(0, scrollLocks - 1);
       if (scrollLocks > 0) return;
       scrollEnabled = true;
-      lenis.start();
+      if (lenis) { try { lenis.start(); } catch (e) {} }
       const html = document.documentElement;
       html.style.removeProperty('position');
       html.style.removeProperty('overflow');
@@ -1444,7 +1430,7 @@
       scrollEnabled = false;
       setTimeout(() => {
         const top = el.getBoundingClientRect().top + window.pageYOffset;
-        window.scrollTo({ top, behavior: 'smooth' });
+        window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
         setTimeout(() => { scrollEnabled = true; }, 100);
       }, 50);
     }
@@ -1460,11 +1446,6 @@
     }
     applyAdaptiveGrid();
     addEventListener('resize', applyAdaptiveGrid);
-
-    /* Hover capability */
-    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (canHover) document.documentElement.classList.add('can-hover');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* Clock */
     function formatTime(d) {
@@ -1491,17 +1472,35 @@
     tickClock();
     setInterval(tickClock, 1000);
 
-    /* PageLoader */
+    /* PageLoader (instant / shortened under reduced motion) */
     const loader = document.getElementById('page-loader');
     const loaderFill = document.getElementById('loader-fill');
     const loaderCount = document.getElementById('loader-count');
+    const FILL_MS = reduceMotion ? 0 : 1300;
+    const EXIT_DELAY = reduceMotion ? 0 : 700;
     stopScroll();
 
     function easeInOutCubic(t) {
       return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     }
 
+    function finishLoader() {
+      loader.classList.add('is-exiting');
+      setTimeout(() => {
+        ready = true;
+        startScroll();
+        loader.remove();
+        onReady();
+      }, EXIT_DELAY);
+    }
+
     function runLoader() {
+      if (FILL_MS <= 0) {
+        loaderFill.style.width = '100%';
+        loaderCount.textContent = '100';
+        finishLoader();
+        return;
+      }
       const start = performance.now();
       function frame(now) {
         const t = Math.min(1, (now - start) / FILL_MS);
@@ -1511,13 +1510,7 @@
         if (t < 1) {
           requestAnimationFrame(frame);
         } else {
-          loader.classList.add('is-exiting');
-          setTimeout(() => {
-            ready = true;
-            startScroll();
-            loader.remove();
-            onReady();
-          }, 700);
+          finishLoader();
         }
       }
       requestAnimationFrame(frame);
@@ -1680,20 +1673,28 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stepCard(1); }
     });
 
-    /* LiquidReveal */
+    /* Hero image fallback: never white-screen on load error */
+    document.getElementById('liquid-before')?.addEventListener('error', function () {
+      this.style.display = 'none';
+    });
+
+    /* LiquidReveal (skipped entirely under reduced motion) */
     (function initLiquid() {
       if (reduceMotion) return;
       const container = document.getElementById('liquid-reveal');
       const canvas = document.getElementById('liquid-canvas');
       if (!container || !canvas) return;
       const ctx = canvas.getContext('2d');
+      if (!ctx) return;
       const brushRadius = 143;
       const decay = 0.016;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const afterSrc = `${ASSET_BASE_URL}/hero/before.jpg`;
+      const afterSrc = 'assets/hero/before.jpg';
 
       const afterImg = new Image();
       afterImg.crossOrigin = 'anonymous';
+      let imageFailed = false;
+      afterImg.onerror = () => { imageFailed = true; };
       afterImg.src = afterSrc;
 
       let cover = document.createElement('canvas');
@@ -1706,31 +1707,36 @@
       let running = false;
 
       function drawCover() {
-        const rect = container.getBoundingClientRect();
-        const w = Math.max(1, Math.floor(rect.width * dpr));
-        const h = Math.max(1, Math.floor(rect.height * dpr));
-        canvas.width = w;
-        canvas.height = h;
-        canvas.style.width = rect.width + 'px';
-        canvas.style.height = rect.height + 'px';
-        cover.width = w;
-        cover.height = h;
-        radius = brushRadius * dpr;
-        const diam = Math.ceil(radius * 2);
-        brush.width = diam;
-        brush.height = diam;
+        if (imageFailed) return;
+        try {
+          const rect = container.getBoundingClientRect();
+          const w = Math.max(1, Math.floor(rect.width * dpr));
+          const h = Math.max(1, Math.floor(rect.height * dpr));
+          canvas.width = w;
+          canvas.height = h;
+          canvas.style.width = rect.width + 'px';
+          canvas.style.height = rect.height + 'px';
+          cover.width = w;
+          cover.height = h;
+          radius = brushRadius * dpr;
+          const diam = Math.ceil(radius * 2);
+          brush.width = diam;
+          brush.height = diam;
 
-        if (!afterImg.complete || !afterImg.naturalWidth) return;
-        const cctx = cover.getContext('2d');
-        const iw = afterImg.naturalWidth;
-        const ih = afterImg.naturalHeight;
-        const scale = Math.max(w / iw, h / ih);
-        const dw = iw * scale;
-        const dh = ih * scale;
-        const dx = (w - dw) / 2;
-        const dy = (h - dh) / 2;
-        cctx.clearRect(0, 0, w, h);
-        cctx.drawImage(afterImg, dx, dy, dw, dh);
+          if (!afterImg.complete || !afterImg.naturalWidth) return;
+          const cctx = cover.getContext('2d');
+          const iw = afterImg.naturalWidth;
+          const ih = afterImg.naturalHeight;
+          const scale = Math.max(w / iw, h / ih);
+          const dw = iw * scale;
+          const dh = ih * scale;
+          const dx = (w - dw) / 2;
+          const dy = (h - dh) / 2;
+          cctx.clearRect(0, 0, w, h);
+          cctx.drawImage(afterImg, dx, dy, dw, dh);
+        } catch (err) {
+          imageFailed = true;
+        }
       }
 
       afterImg.onload = drawCover;
@@ -1738,21 +1744,23 @@
       ro.observe(container);
 
       function stamp(x, y) {
-        const bctx = brush.getContext('2d');
-        const diam = brush.width;
-        const c = diam / 2;
-        bctx.clearRect(0, 0, diam, diam);
-        bctx.globalCompositeOperation = 'source-over';
-        const grad = bctx.createRadialGradient(c, c, 0, c, c, c);
-        grad.addColorStop(0, 'rgba(255,255,255,1)');
-        grad.addColorStop(0.55, 'rgba(255,255,255,.82)');
-        grad.addColorStop(1, 'rgba(255,255,255,0)');
-        bctx.fillStyle = grad;
-        bctx.fillRect(0, 0, diam, diam);
-        bctx.globalCompositeOperation = 'source-in';
-        bctx.drawImage(cover, x - c, y - c, diam, diam, 0, 0, diam, diam);
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.drawImage(brush, x - c, y - c);
+        try {
+          const bctx = brush.getContext('2d');
+          const diam = brush.width;
+          const c = diam / 2;
+          bctx.clearRect(0, 0, diam, diam);
+          bctx.globalCompositeOperation = 'source-over';
+          const grad = bctx.createRadialGradient(c, c, 0, c, c, c);
+          grad.addColorStop(0, 'rgba(255,255,255,1)');
+          grad.addColorStop(0.55, 'rgba(255,255,255,.82)');
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          bctx.fillStyle = grad;
+          bctx.fillRect(0, 0, diam, diam);
+          bctx.globalCompositeOperation = 'source-in';
+          bctx.drawImage(cover, x - c, y - c, diam, diam, 0, 0, diam, diam);
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.drawImage(brush, x - c, y - c);
+        } catch (err) {}
       }
 
       function tick() {
@@ -1788,6 +1796,7 @@
       }
 
       window.addEventListener('pointermove', (e) => {
+        if (imageFailed) return;
         const rect = canvas.getBoundingClientRect();
         const x = (e.clientX - rect.left) * dpr;
         const y = (e.clientY - rect.top) * dpr;
@@ -1813,44 +1822,7 @@
       });
     })();
 
-    /* Stats count-up */
-    (function initStats() {
-      const els = document.querySelectorAll('[data-count]');
-      let lastUpdate = 0;
-      function progressFor(el) {
-        const rect = el.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const start = vh;
-        const end = vh / 2;
-        const top = rect.top;
-        const center = rect.top + rect.height / 2;
-        // start: top bottom (progress 0 when top hits bottom of viewport)
-        // end: center center (progress 1 when center hits center of viewport)
-        const p0 = start; // when top === vh, progress 0
-        const p1 = end;   // when center === vh/2
-        // Map element's travel from (top=vh) to (center=vh/2)
-        const startY = vh; // top at bottom
-        const endY = vh / 2 - rect.height / 2; // when center at center, top = vh/2 - h/2
-        const progress = (startY - top) / (startY - endY);
-        return Math.min(1, Math.max(0, progress));
-      }
-      function update(now) {
-        if (now - lastUpdate < 30) {
-          requestAnimationFrame(update);
-          return;
-        }
-        lastUpdate = now;
-        els.forEach((el) => {
-          const target = Number(el.dataset.count);
-          const p = progressFor(el);
-          el.textContent = String(Math.round(p * target));
-        });
-        requestAnimationFrame(update);
-      }
-      requestAnimationFrame(update);
-    })();
-
-    /* Nav scroll / request bindings */
+    /* Nav scroll bindings */
     document.querySelectorAll('[data-scroll]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.getAttribute('data-scroll');
@@ -1859,35 +1831,74 @@
       });
     });
 
+    /* Focus trap helper (used by both the nav menu and the contact modal) */
+    function trapFocus(container) {
+      function getFocusable() {
+        return Array.from(
+          container.querySelectorAll('a[href], button:not([disabled]), input, textarea, [tabindex]:not([tabindex="-1"])')
+        ).filter((el) => el.offsetParent !== null || el === document.activeElement);
+      }
+      function handleKeydown(e) {
+        if (e.key !== 'Tab') return;
+        const items = getFocusable();
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+      container.addEventListener('keydown', handleKeydown);
+      return () => container.removeEventListener('keydown', handleKeydown);
+    }
+
     /* Nav menu */
     const navMenu = document.getElementById('nav-menu');
+    const menuOpenBtn = document.getElementById('menu-open');
+    let navMenuReleaseTrap = null;
+    let navMenuTrigger = null;
+
     function openNavMenu() {
+      navMenuTrigger = document.activeElement;
       navMenu.hidden = false;
+      menuOpenBtn?.setAttribute('aria-expanded', 'true');
       requestAnimationFrame(() => navMenu.classList.add('is-open'));
       stopScroll();
+      navMenuReleaseTrap = trapFocus(navMenu);
+      setTimeout(() => document.getElementById('menu-close')?.focus(), 50);
     }
     function closeNavMenu() {
       if (!navMenu || navMenu.hidden) return;
       navMenu.classList.remove('is-open');
-      setTimeout(() => { navMenu.hidden = true; }, 500);
+      menuOpenBtn?.setAttribute('aria-expanded', 'false');
+      setTimeout(() => { navMenu.hidden = true; }, reduceMotion ? 0 : 500);
       startScroll();
+      if (navMenuReleaseTrap) { navMenuReleaseTrap(); navMenuReleaseTrap = null; }
+      (navMenuTrigger || menuOpenBtn)?.focus();
     }
-    document.getElementById('menu-open')?.addEventListener('click', openNavMenu);
+    menuOpenBtn?.addEventListener('click', openNavMenu);
     document.getElementById('menu-close')?.addEventListener('click', closeNavMenu);
 
-    /* Request modal */
+    /* Contact modal */
     const modal = document.getElementById('request-modal');
-    const form = document.getElementById('request-form');
-    const success = document.getElementById('request-success');
     let modalOpen = false;
+    let modalReleaseTrap = null;
+    let modalTrigger = null;
 
-    function openRequest() {
+    function openRequest(trigger) {
       closeNavMenu();
+      modalTrigger = trigger || document.activeElement;
       modal.hidden = false;
       modal.classList.remove('is-closing');
       requestAnimationFrame(() => modal.classList.add('is-open'));
       modalOpen = true;
       stopScroll();
+      modalReleaseTrap = trapFocus(modal);
+      setTimeout(() => document.getElementById('request-close')?.focus(), 50);
     }
     function closeRequest() {
       if (!modalOpen) return;
@@ -1897,37 +1908,48 @@
       setTimeout(() => {
         modal.hidden = true;
         modal.classList.remove('is-closing');
-        setTimeout(() => {
-          form.reset();
-          form.classList.remove('is-hidden');
-          success.classList.remove('is-shown');
-          document.getElementById('request-submit-label').textContent = 'Send request';
-        }, 300);
-      }, 450);
+      }, reduceMotion ? 0 : 450);
       startScroll();
+      if (modalReleaseTrap) { modalReleaseTrap(); modalReleaseTrap = null; }
+      (modalTrigger || document.body)?.focus?.();
     }
 
     document.querySelectorAll('[data-open-request]').forEach((el) => {
       el.addEventListener('click', (e) => {
         e.preventDefault();
-        openRequest();
+        openRequest(e.currentTarget);
       });
     });
     document.getElementById('request-close')?.addEventListener('click', closeRequest);
-    document.getElementById('request-success-close')?.addEventListener('click', closeRequest);
     modal?.addEventListener('click', (e) => {
       if (e.target === modal) closeRequest();
     });
     document.getElementById('request-modal-panel')?.addEventListener('click', (e) => e.stopPropagation());
 
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const label = document.getElementById('request-submit-label');
-      label.textContent = 'Sending…';
-      setTimeout(() => {
-        form.classList.add('is-hidden');
-        success.classList.add('is-shown');
-      }, 600);
+    /* Copy email */
+    const copyBtn = document.getElementById('copy-email-btn');
+    copyBtn?.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email || 'lazurhorizon@gmail.com';
+      const label = document.getElementById('copy-email-label');
+      const original = label ? label.textContent : 'Copy email';
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        if (label) label.textContent = 'Copied';
+      } catch (err) {
+        if (label) label.textContent = 'Copy failed';
+      }
+      setTimeout(() => { if (label) label.textContent = original; }, 1600);
     });
 
     addEventListener('keydown', (e) => {

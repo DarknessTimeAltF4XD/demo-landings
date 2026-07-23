@@ -3,28 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Statue of Laocoön</title>
+  <title>Laocoön — Bronze and Time</title>
+  <meta name="description" content="Laocoön — Bronze and Time is an experimental WebGL concept landing page: a cinematic, scroll-driven 3D journey through a bronze horse sculpture, shader-driven backgrounds, and fluid motion design." />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://darknesstimealtf4xd.github.io/demo-landings/laocoon/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Laocoön — Bronze and Time" />
+  <meta property="og:description" content="An experimental WebGL concept landing page: a cinematic, scroll-driven 3D journey through a bronze horse sculpture, shader-driven backgrounds, and fluid motion design." />
+  <meta property="og:url" content="https://darknesstimealtf4xd.github.io/demo-landings/laocoon/" />
+  <meta property="og:image" content="https://darknesstimealtf4xd.github.io/demo-landings/laocoon/assets/1.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Laocoön — Bronze and Time" />
+  <meta name="twitter:description" content="An experimental WebGL concept landing page: a cinematic, scroll-driven 3D journey through a bronze horse sculpture, shader-driven backgrounds, and fluid motion design." />
+  <meta name="twitter:image" content="https://darknesstimealtf4xd.github.io/demo-landings/laocoon/assets/1.png" />
+
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@1,500&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;600&display=swap');
 
     * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
     html, body {
       width: 100%;
+      max-width: 100vw;
       margin: 0;
       padding: 0;
       background-color: #000000;
       -ms-overflow-style: none;
       scrollbar-width: none;
+      overflow-x: hidden;
     }
     body {
       min-height: 900vh;
       font-family: 'Outfit', sans-serif;
       color: #ffffff;
       overflow-x: hidden;
-      cursor: none;
+      cursor: auto;
     }
-    * { cursor: none !important; }
     ::-webkit-scrollbar { display: none; width: 0; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Custom cursor only for devices with a real mouse (fine pointer + hover) */
+    @media (hover: hover) and (pointer: fine) {
+      html.custom-cursor-enabled,
+      html.custom-cursor-enabled body,
+      html.custom-cursor-enabled * { cursor: none !important; }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .cursor-inner, .cursor-outer { display: none !important; }
+    }
 
     #webgl {
       position: fixed;
@@ -32,6 +69,10 @@
       width: 100%; height: 100%;
       z-index: 1;
       outline: none;
+    }
+    /* Fallback bronze -> dark gradient shown when WebGL/three.js is unavailable */
+    html.webgl-fallback #webgl {
+      background: radial-gradient(circle at 30% 22%, #7a5230 0%, #402a17 30%, #170f09 62%, #000000 100%);
     }
 
     .cursor-inner {
@@ -74,6 +115,15 @@
       padding: 20px 0;
     }
     .brand { font-size: 14px; font-weight: 600; letter-spacing: 5px; text-transform: uppercase; }
+    .brand-tag {
+      display: block;
+      margin-top: 4px;
+      font-size: 8px;
+      font-weight: 400;
+      letter-spacing: 1.5px;
+      text-transform: none;
+      color: rgba(255, 255, 255, 0.45);
+    }
     .header-nav { display: flex; align-items: center; gap: 24px; }
     .nav-link {
       color: #ffffff; text-decoration: none;
@@ -82,6 +132,17 @@
     }
     .nav-link:hover { color: #ffffff; }
     .nav-dot { width: 3px; height: 3px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; }
+    .header-actions { display: flex; align-items: center; gap: 18px; }
+    .telegram-link {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .telegram-link:hover { color: #ffffff; }
     .contact-btn {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 10px 24px;
@@ -96,6 +157,18 @@
       border: 1px solid #000000; border-radius: 50%; background: transparent;
     }
     .contact-btn:hover { transform: scale(1.05); background: #f0f0f0; }
+
+    .fallback-note {
+      position: fixed;
+      bottom: 16px; left: 16px;
+      max-width: 260px;
+      font-size: 10px;
+      line-height: 1.5;
+      letter-spacing: 0.3px;
+      color: rgba(255, 255, 255, 0.4);
+      z-index: 6;
+      pointer-events: none;
+    }
 
     .slide { position: absolute; bottom: 12%; pointer-events: none; }
     #slide-1 { left: 0; width: 100%; }
@@ -209,15 +282,88 @@
       background: rgba(255, 255, 255, 0.35);
       box-shadow: 0 0 4px rgba(255, 255, 255, 0.15);
     }
+
+    /* ---------- Reduced motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      .slide-title .char {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+      }
+      .slide-desc { transition: none !important; }
+      #slide-2-img, #slide-2-img img { transition: none !important; }
+      .cursor-outer { transition: none !important; }
+    }
+
+    /* ---------- Mobile / tablet breakpoints ---------- */
+    @media (max-width: 1024px) {
+      .slide-title { font-size: clamp(56px, 8vw, 84px); }
+      .cinematic-container { padding: 0 32px 32px 32px; }
+    }
+
+    @media (max-width: 768px) {
+      .cinematic-container { padding: 0 20px 24px 20px; }
+
+      .main-header { flex-wrap: wrap; row-gap: 12px; }
+      .header-nav { gap: 10px; flex-wrap: wrap; }
+      .nav-link { font-size: 9px; letter-spacing: 1.3px; }
+      .brand-tag { display: none; }
+      .header-actions { gap: 10px; }
+
+      .slide-title { font-size: clamp(40px, 11vw, 60px); letter-spacing: 1px; margin-bottom: 14px; }
+
+      #slide-1 .slide-title { margin-left: 20px; }
+      #slide-1 .desc-row { flex-direction: column; gap: 14px; }
+      #slide-1 .col-1 {
+        margin-left: 20px;
+        width: calc(100% - 40px);
+        max-width: calc(100% - 40px);
+      }
+      #slide-1 .col-2 {
+        position: static;
+        left: auto;
+        margin-left: 20px;
+        width: calc(100% - 40px);
+        max-width: calc(100% - 40px);
+      }
+
+      #slide-2 .slide-title { margin-left: 20px; }
+      #slide-2 .slide-desc {
+        margin-left: 20px;
+        width: calc(100% - 40px);
+        max-width: calc(100% - 40px);
+      }
+
+      #slide-3 {
+        left: 20px;
+        width: calc(100% - 40px);
+        max-width: calc(100% - 40px);
+      }
+      #slide-3 .slide-title { white-space: normal; }
+
+      #slide-4 { left: 20px; max-width: calc(100% - 40px); }
+
+      #slide-2-img { left: 20px; top: 76px; width: 96px; }
+
+      .grid-lines { left: 14px; right: 14px; width: calc(100% - 28px); }
+
+      .fallback-note { max-width: calc(100% - 32px); }
+    }
   </style>
 </head>
 <body>
+  <h1 class="sr-only">Laocoön — Bronze and Time, an experimental WebGL concept landing page</h1>
+
   <div class="cursor-inner"></div>
   <div class="cursor-outer"></div>
 
   <div class="cinematic-container">
-    <div class="main-header">
-      <div class="brand">Laocoön</div>
+    <header class="main-header">
+      <div class="brand">
+        Laocoön
+        <span class="brand-tag">Experimental concept landing page</span>
+      </div>
       <nav class="header-nav">
         <a href="#slide-1" class="nav-link">Bronze</a>
         <span class="nav-dot"></span>
@@ -228,36 +374,39 @@
         <a href="#slide-4" class="nav-link">Digital</a>
       </nav>
       <div class="header-actions">
-        <a href="#" class="contact-btn">Contact <span class="btn-circle"></span></a>
+        <a href="https://t.me/Darknessni" class="telegram-link" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="mailto:lazurhorizon@gmail.com?subject=Laoco%C3%B6n%20demo%20inquiry" class="contact-btn">Contact <span class="btn-circle"></span></a>
       </div>
-    </div>
+    </header>
 
-    <div class="slide" id="slide-1">
-      <h2 class="slide-title">Bronze <br>and Time</h2>
-      <div class="desc-row">
-        <p class="slide-desc col-1">A timeless material holding centuries of human history. Fluid in hot flames, eternal in its form. Each curve captures a tense, dramatic moment.</p>
-        <p class="slide-desc col-2">Born of molten fire and creative will, it stands to bridge our ancient memory and modern vision. A fluid energy frozen in still, heavy bronze.</p>
+    <main>
+      <div class="slide" id="slide-1">
+        <h2 class="slide-title">Bronze <br>and Time</h2>
+        <div class="desc-row">
+          <p class="slide-desc col-1">A timeless material holding centuries of human history. Fluid in hot flames, eternal in its form. Each curve captures a tense, dramatic moment.</p>
+          <p class="slide-desc col-2">Born of molten fire and creative will, it stands to bridge our ancient memory and modern vision. A fluid energy frozen in still, heavy bronze.</p>
+        </div>
       </div>
-    </div>
 
-    <div class="slide" id="slide-2">
-      <h2 class="slide-title">Marble <br>Emotion</h2>
-      <p class="slide-desc">A sculpture frozen at the peak of human suffering and heroic struggle. Laocoön and his sons, bound by ruthless fate.</p>
-    </div>
+      <div class="slide" id="slide-2">
+        <h2 class="slide-title">Marble <br>Emotion</h2>
+        <p class="slide-desc">A sculpture frozen at the peak of human suffering and heroic struggle. Laocoön and his sons, bound by ruthless fate.</p>
+      </div>
 
-    <div class="slide" id="slide-3">
-      <h2 class="slide-title">Liquid Metal</h2>
-      <p class="slide-desc">Art that breathes. Mesmerizing waves of liquid bronze flow through space, reflecting every contour and tensed muscle of the ancient masterpiece.</p>
-    </div>
+      <div class="slide" id="slide-3">
+        <h2 class="slide-title">Liquid Metal</h2>
+        <p class="slide-desc">Art that breathes. Mesmerizing waves of liquid bronze flow through space, reflecting every contour and tensed muscle of the ancient masterpiece.</p>
+      </div>
 
-    <div class="slide" id="slide-4">
-      <h2 class="slide-title">Eternal <br>Moment</h2>
-      <p class="slide-desc">Contemplating antique form through the lens of new dimensions. A classic masterpiece reborn in the currents of radiant digital matter.</p>
-    </div>
+      <div class="slide" id="slide-4">
+        <h2 class="slide-title">Eternal <br>Moment</h2>
+        <p class="slide-desc">Contemplating antique form through the lens of new dimensions. A classic masterpiece reborn in the currents of radiant digital matter.</p>
+      </div>
+    </main>
   </div>
 
   <div class="slide-image-mask" id="slide-2-img">
-    <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/laocoon-59f84455c6/1.png" alt="Editorial Concept">
+    <img src="assets/1.png" alt="Editorial concept photograph referencing the Laocoön bronze sculpture">
   </div>
 
   <div class="grid-horizontal-line"></div>
@@ -278,13 +427,15 @@
     </div>
   </div>
 
+  <p class="fallback-note" id="fallbackNote" hidden></p>
+
   <canvas id="webgl"></canvas>
 
   <script type="importmap">
   {
     "imports": {
-      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-      "three/examples/jsm/loaders/GLTFLoader.js": "https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"
+      "three": "./vendor/three/three.module.js",
+      "three/examples/jsm/loaders/GLTFLoader.js": "./vendor/three/GLTFLoader.js"
     }
   }
   </script>
@@ -292,9 +443,12 @@
     import * as THREE from 'three';
     import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
-    const ASSET_BASE_URL = "https://api.getlayers.ai/storage/v1/object/public/public/assets/laocoon-59f84455c6";
+    const ASSET_BASE_URL = 'assets';
 
     const canvas = document.querySelector('#webgl');
+    const fallbackNote = document.getElementById('fallbackNote');
+    const prefersReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
     let scene, camera, renderer;
     let gltfModel;
     let modelPivot;
@@ -315,6 +469,20 @@
     const sparkCount = 450;
     const sparkData = [];
     const sizes = { width: window.innerWidth, height: window.innerHeight };
+
+    let threeActive = false;
+    let rafId = null;
+    let cursorRafId = null;
+
+    function detectWebGLSupport() {
+      try {
+        const testCanvas = document.createElement('canvas');
+        const gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl') || testCanvas.getContext('experimental-webgl');
+        return !!gl;
+      } catch (e) {
+        return false;
+      }
+    }
 
     function createBackgroundShader() {
       const vertexShader = `
@@ -523,13 +691,20 @@
           modelPivot.position.y = -0.4;
         },
         undefined,
-        (error) => { console.error('Error loading bronze horse model:', error); }
+        (error) => {
+          console.warn('Laocoön: could not load the bronze horse model, continuing without it.', error);
+          if (fallbackNote) {
+            fallbackNote.textContent = 'The 3D model could not be loaded — showing the scene without it.';
+            fallbackNote.hidden = false;
+          }
+        }
       );
     }
 
     function onWindowResize() {
       sizes.width = window.innerWidth;
       sizes.height = window.innerHeight;
+      if (!threeActive || !camera || !renderer) return;
       camera.aspect = sizes.width / sizes.height;
       camera.updateProjectionMatrix();
       renderer.setSize(sizes.width, sizes.height);
@@ -601,6 +776,13 @@
       if (slide4) slide4.classList.toggle('active', isActive(scroll, 0.84, 1.05));
     }
 
+    function getScrollProgress() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollTop = window.scrollY !== undefined ? window.scrollY
+        : (window.pageYOffset !== undefined ? window.pageYOffset : document.documentElement.scrollTop);
+      return maxScroll > 0 ? scrollTop / maxScroll : 0;
+    }
+
     function setupNavigation() {
       const navLinks = document.querySelectorAll('.nav-link');
       const targetScrolls = [0.0, 0.34, 0.62, 0.94];
@@ -609,32 +791,82 @@
           e.preventDefault();
           const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
           const targetY = maxScroll * targetScrolls[index];
-          window.scrollTo({ top: targetY, behavior: 'smooth' });
+          window.scrollTo({ top: targetY, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         });
       });
     }
 
+    function setupCustomCursor() {
+      const supportsFinePointer = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+      if (!supportsFinePointer) return;
+
+      document.documentElement.classList.add('custom-cursor-enabled');
+      const cursorInner = document.querySelector('.cursor-inner');
+      const cursorOuter = document.querySelector('.cursor-outer');
+
+      function onMouseMove(event) {
+        cursorX = event.clientX;
+        cursorY = event.clientY;
+        if (cursorInner) {
+          cursorInner.style.left = `${cursorX}px`;
+          cursorInner.style.top = `${cursorY}px`;
+        }
+        if (prefersReducedMotion && cursorOuter) {
+          cursorOuter.style.left = `${cursorX}px`;
+          cursorOuter.style.top = `${cursorY}px`;
+        }
+        targetMouseX = (event.clientX / window.innerWidth) * 2 - 1;
+        targetMouseY = (event.clientY / window.innerHeight) * 2 - 1;
+      }
+      window.addEventListener('mousemove', onMouseMove);
+
+      if (!prefersReducedMotion) {
+        const tickCursor = () => {
+          outerCursorX += (cursorX - outerCursorX) * 0.2;
+          outerCursorY += (cursorY - outerCursorY) * 0.2;
+          if (cursorOuter) {
+            cursorOuter.style.left = `${outerCursorX}px`;
+            cursorOuter.style.top = `${outerCursorY}px`;
+          }
+          cursorRafId = requestAnimationFrame(tickCursor);
+        };
+        tickCursor();
+      }
+    }
+
+    function setupFallbackContentSync() {
+      const sync = () => {
+        const progress = getScrollProgress();
+        updateSlides(progress);
+        updateGridDots(progress);
+      };
+      window.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+      sync();
+    }
+
+    function enableFallbackMode(reason) {
+      threeActive = false;
+      document.documentElement.classList.add('webgl-fallback');
+      document.body.classList.add('webgl-fallback');
+      if (fallbackNote) {
+        fallbackNote.textContent = 'Showing a simplified version of this page' + (reason ? ` (${reason})` : '') + '. All content remains fully available.';
+        fallbackNote.hidden = false;
+      }
+      setupFallbackContentSync();
+      console.warn('Laocoön: fallback mode engaged' + (reason ? ' — ' + reason : '') + '.');
+    }
+
     function animate() {
-      requestAnimationFrame(animate);
+      rafId = requestAnimationFrame(animate);
       const deltaTime = clock.getDelta();
       if (mixer) mixer.update(deltaTime);
 
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollTop = window.scrollY !== undefined ? window.scrollY
-        : (window.pageYOffset !== undefined ? window.pageYOffset : document.documentElement.scrollTop);
-      const targetScroll = maxScroll > 0 ? scrollTop / maxScroll : 0;
+      const targetScroll = getScrollProgress();
 
       currentScroll += (targetScroll - currentScroll) * 0.025;
       mouseX += (targetMouseX - mouseX) * 0.05;
       mouseY += (targetMouseY - mouseY) * 0.05;
-
-      outerCursorX += (cursorX - outerCursorX) * 0.2;
-      outerCursorY += (cursorY - outerCursorY) * 0.2;
-      const cursorOuter = document.querySelector('.cursor-outer');
-      if (cursorOuter) {
-        cursorOuter.style.left = `${outerCursorX}px`;
-        cursorOuter.style.top = `${outerCursorY}px`;
-      }
 
       if (modelPivot) {
         modelPivot.rotation.y = mouseX * 0.25;
@@ -690,9 +922,7 @@
       renderer.render(scene, camera);
     }
 
-    function init() {
-      splitTitlesIntoChars();
-
+    function initThree() {
       scene = new THREE.Scene();
       scene.background = new THREE.Color('#000000');
       scene.fog = new THREE.FogExp2('#000000', 0.01);
@@ -707,7 +937,7 @@
         canvas: canvas,
         antialias: true,
         alpha: false,
-        powerPreference: "high-performance"
+        powerPreference: 'high-performance'
       });
       renderer.setSize(sizes.width, sizes.height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -741,22 +971,65 @@
 
       createSparks();
       loadModel();
+
+      threeActive = true;
       onWindowResize();
-      animate();
-      setupNavigation();
+      rafId = requestAnimationFrame(animate);
     }
 
-    window.addEventListener('mousemove', (event) => {
-      cursorX = event.clientX;
-      cursorY = event.clientY;
-      const cursorInner = document.querySelector('.cursor-inner');
-      if (cursorInner) {
-        cursorInner.style.left = `${cursorX}px`;
-        cursorInner.style.top = `${cursorY}px`;
+    function disposeThreeResources() {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      if (scene) {
+        scene.traverse((obj) => {
+          if (obj.geometry) obj.geometry.dispose();
+          if (obj.material) {
+            const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
+            materials.forEach((mat) => {
+              if (mat.map) mat.map.dispose();
+              mat.dispose();
+            });
+          }
+        });
       }
-      targetMouseX = (event.clientX / window.innerWidth) * 2 - 1;
-      targetMouseY = (event.clientY / window.innerHeight) * 2 - 1;
-    });
+      if (renderer) {
+        renderer.dispose();
+        if (typeof renderer.forceContextLoss === 'function') renderer.forceContextLoss();
+      }
+      threeActive = false;
+    }
+
+    function cleanupAll() {
+      disposeThreeResources();
+      if (cursorRafId) { cancelAnimationFrame(cursorRafId); cursorRafId = null; }
+      window.removeEventListener('resize', onWindowResize);
+    }
+    window.addEventListener('pagehide', cleanupAll);
+    window.addEventListener('beforeunload', cleanupAll);
+
+    function init() {
+      splitTitlesIntoChars();
+      setupNavigation();
+      setupCustomCursor();
+
+      if (prefersReducedMotion) {
+        enableFallbackMode('reduced motion is enabled in your system preferences');
+        return;
+      }
+
+      if (!detectWebGLSupport()) {
+        enableFallbackMode('WebGL is not available in this browser');
+        return;
+      }
+
+      try {
+        initThree();
+      } catch (err) {
+        console.warn('Laocoön: WebGL initialization failed, switching to fallback mode.', err);
+        try { disposeThreeResources(); } catch (disposeErr) { /* no-op */ }
+        enableFallbackMode('WebGL initialization failed');
+      }
+    }
+
     window.addEventListener('resize', onWindowResize);
 
     if (document.readyState === 'loading') {
